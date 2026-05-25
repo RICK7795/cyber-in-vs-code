@@ -1,0 +1,7 @@
+import socket
+
+client = socket.socket()
+client.connect(("10.21.0.4", 5000))
+
+msg = input('msg para enviar  :')
+client.send(msg.encode())

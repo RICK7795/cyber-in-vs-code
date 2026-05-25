@@ -1,0 +1,10 @@
+import socket
+
+servidor = socket.socket()
+servidor.bind('0.0.0.0', 3995)
+servidor.listen()
+
+cliente, endereco = servidor.accept()
+
+mensagem = cliente.recv(1024).decode()
+print(mensagem)

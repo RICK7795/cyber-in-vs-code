@@ -1,0 +1,13 @@
+import random
+import socket
+import os
+lista = []
+banco_de_dados = 'Felipe'
+
+id = random.randint(10000, 99999)
+print(f'user ID is {id}')
+print(' ')
+password = int(input('password  ID [(only numbers >:)]  :'))
+user = input('user  :')
+if password == id and user == banco_de_dados:
+    print('foda')

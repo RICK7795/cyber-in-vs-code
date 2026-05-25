@@ -1,0 +1,24 @@
+import socket
+
+server = socket.socket()
+server.bind(('0.0.0.0', 6690))
+server.listen()
+
+print('Esperando conexão...')
+
+clint, addres = server.accept()
+
+arquivo = open('Arquivo_recebido.jpg', 'wb')
+
+while True:
+    dado = clint.recv(1024)
+
+    if not dado:
+        break
+
+    arquivo.write(dado)
+
+arquivo.close()
+clint.close()
+
+print('Arquivo recebido')
